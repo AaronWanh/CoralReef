@@ -33,8 +33,8 @@ coral_cover_pct = c(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 # Hint: reef is all 1's and 0's, so the mean of the reef equals the percent cover.
 x <- 0
 for (r in 1:5) {
-  for (c in 1:5) {
-    if (reef[r, c] == 1) {
+  for (col in 1:5) {
+    if (reef[r, col] == 1) {
       x = x + 1
     }
   }
@@ -60,12 +60,12 @@ for (t in 2:length(years)) {
   y = 0
   # STEP 6: Loop over the rows and columns. Call your iterators r and c.
   for (r in 1:5) {
-    for (c in 1:5) {
+    for (col in 1:5) {
 
       # STEP 7: Check for coral
       # Check if this cell had a coral in it in the previous reef
-      if (prev_reef[r, c] == 1) {
-        print(paste("Coral found at", r, c))
+      if (prev_reef[r, col] == 1) {
+        print(paste("Coral found at", r, col))
         
         # STEP 8: Determine coral's fate
         
@@ -77,12 +77,21 @@ for (t in 2:length(years)) {
           # Mortality
           print("Coral died")
           # Update the reef
-          reef[r, c] <- 0
+          reef[r, col] <- 0
+
+        } else if (coral_outcome >= 6) {
+          # Growth and Updated Reef
+          print("Coral growth")
+          # Update the reef
+          reef[r, col] <- 1
+          growth_roll <- sample(1:8, size = 1)
+          reef <- growth(reef, growth_roll, r, col)
+
         } else {
         # Survival
           print("Coral survived")
           # Update the reef
-          reef[r, c] <- 1
+          reef[r, col] <- 1
           y = y + 1
           }
         }

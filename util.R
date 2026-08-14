@@ -13,4 +13,22 @@ random_coral <- function(x) {
   return(reef)
 }
 
-reef <- random_coral(8)
+growth <- function(reef, growth_roll, r, col) {
+  growth_row_offset <- c(-1, -1, -1, 0, 1, 1, 1, 0)
+  growth_col_offset <- c(-1, 0, 1, 1, 1, 0, -1, -1)
+
+  growth_row <- r + growth_row_offset[growth_roll]
+  growth_col <- col + growth_col_offset[growth_roll]
+
+  in_bounds <- growth_row > 0 && 
+  growth_row <= 5 && 
+  growth_col > 0 &&
+  growth_col <= 5
+
+  if (in_bounds)  {
+    reef[growth_row, growth_col] <- 1
+  } 
+  
+  return(reef)
+}
+
